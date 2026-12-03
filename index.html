@@ -1,459 +1,408 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Retro Arcade Hub</title>
-    <style>
-        :root {
-            --bg-color: #0f172a;
-            --panel-bg: #1e293b;
-            --accent: #38bdf8;
-            --accent-glow: rgba(56, 189, 248, 0.4);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --danger: #f43f5e;
-            --success: #10b981;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS ARCADE | Browser Games</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #121827;
+      --surface-hover: #1b2438;
+      --border: #263147;
+      --primary: #00e5ff;
+      --secondary: #8b5cf6;
+      --gold: #fbbf24;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 2rem 1rem;
-        }
+    /* Top Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(9, 13, 22, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+      display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+    }
 
-        header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
+    .logo {
+      font-size: 1.5rem; font-weight: 900; letter-spacing: 1px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
 
-        h1 {
-            font-size: 2.5rem;
-            background: linear-gradient(to right, #38bdf8, #818cf8, #c084fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 0.5rem;
-            text-shadow: 0 0 20px var(--accent-glow);
-        }
+    .search-box {
+      flex: 1; max-width: 420px; min-width: 220px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); padding: 0.6rem 1rem; border-radius: 999px;
+      outline: none; font-size: 0.95rem;
+    }
+    .search-box:focus { border-color: var(--primary); }
 
-        p.subtitle {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-        }
+    .trophy-tracker {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 0.5rem 1rem; border-radius: 999px;
+      font-size: 0.9rem; font-weight: 700; color: var(--gold);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
 
-        .container {
-            width: 100%;
-            max-width: 900px;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
+    /* Category Pills */
+    .categories {
+      max-width: 1300px; margin: 1.25rem auto 0; padding: 0 1.5rem;
+      display: flex; gap: 0.6rem; overflow-x: auto; padding-bottom: 0.5rem;
+    }
 
-        .game-selector {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1rem;
-        }
+    .cat-btn {
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); padding: 0.5rem 1.1rem;
+      border-radius: 999px; cursor: pointer; font-weight: 600; white-space: nowrap;
+      transition: 0.2s;
+    }
+    .cat-btn:hover, .cat-btn.active {
+      background: var(--primary); color: #050811; border-color: var(--primary);
+    }
 
-        .game-card {
-            background-color: var(--panel-bg);
-            border: 2px solid #334155;
-            border-radius: 12px;
-            padding: 1.5rem;
-            cursor: pointer;
-            transition: all 0.2s ease-in-out;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
+    /* Game Grid */
+    main { max-width: 1300px; margin: 1.25rem auto 3rem; padding: 0 1.5rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
 
-        .game-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px -5px var(--accent-glow);
-        }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex; flex-direction: column; position: relative;
+    }
+    .card:hover {
+      transform: translateY(-5px); border-color: var(--primary);
+      box-shadow: 0 12px 24px -8px rgba(0, 229, 255, 0.25);
+    }
 
-        .game-card.active {
-            border-color: var(--accent);
-            background-color: #1e3a8a33;
-        }
+    .thumb {
+      height: 135px; display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; font-weight: 900; color: rgba(255,255,255,0.9);
+      position: relative;
+    }
 
-        .game-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-            color: var(--accent);
-        }
+    .badge-beaten {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(9, 13, 22, 0.85); color: var(--gold);
+      border: 1px solid var(--gold); border-radius: 999px;
+      padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 700;
+    }
 
-        .game-card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-        }
+    .card-body { padding: 0.9rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .card-title { font-size: 1.05rem; font-weight: 700; }
+    .card-cat { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
 
-        .btn {
-            background-color: var(--accent);
-            color: #0f172a;
-            border: none;
-            padding: 0.6rem 1.2rem;
-            font-weight: bold;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: opacity 0.2s;
-            align-self: flex-start;
-        }
+    /* Player Modal */
+    .modal {
+      position: fixed; inset: 0; background: rgba(5, 8, 17, 0.95);
+      z-index: 100; display: none; flex-direction: column;
+    }
+    .modal.open { display: flex; }
 
-        .btn:hover {
-            opacity: 0.9;
-        }
+    .modal-bar {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-actions { display: flex; gap: 0.75rem; align-items: center; }
 
-        .arcade-screen {
-            background-color: var(--panel-bg);
-            border: 4px solid #334155;
-            border-radius: 16px;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-        }
+    .action-btn {
+      background: var(--surface-hover); color: var(--text);
+      border: 1px solid var(--border); padding: 0.5rem 1rem;
+      border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .action-btn.beat-btn.is-beaten { background: var(--gold); color: #090d16; border-color: var(--gold); }
+    .action-btn.close-btn { background: #ef4444; border-color: #ef4444; color: white; }
 
-        .screen-header {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-            border-bottom: 2px solid #334155;
-            padding-bottom: 0.75rem;
-        }
-
-        .score-board {
-            font-size: 1.2rem;
-            font-weight: bold;
-            font-family: monospace;
-            color: var(--success);
-        }
-
-        canvas {
-            background-color: #020617;
-            border-radius: 8px;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
-            max-width: 100%;
-            display: block;
-        }
-
-        .game-instructions {
-            margin-top: 1rem;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            text-align: center;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-    </style>
+    .player-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 1rem; overflow: hidden;
+    }
+    iframe, #builtin-ragdoll {
+      width: 100%; height: 100%; max-width: 1200px;
+      border: 2px solid var(--border); border-radius: 12px; background: #000;
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <h1>Retro Arcade Hub</h1>
-        <p class="subtitle">Classic browser games built for your GitHub Pages site</p>
-    </header>
+  <nav>
+    <div class="logo">NEXUS ARCADE</div>
+    <input type="text" id="searchInput" class="search-box" placeholder="Search games (e.g. Ragdoll, Fighter, Drift)..." />
+    <div class="trophy-tracker">🏆 Beaten: <span id="beatenCount">0</span> / <span id="totalCount">0</span></div>
+  </nav>
 
-    <div class="container">
-        <!-- Game Selector Menu -->
-        <div class="game-selector">
-            <div class="game-card active" onclick="switchGame('snake')" id="card-snake">
-                <div>
-                    <h3>Snake Classic</h3>
-                    <p>Guide the snake to eat food, grow longer, and avoid walls or yourself.</p>
-                </div>
-                <button class="btn">Play Snake</button>
-            </div>
-            <div class="game-card" onclick="switchGame('pong')" id="card-pong">
-                <div>
-                    <h3>Retro Pong</h3>
-                    <p>Classic 2D table tennis showdown against a computer AI opponent.</p>
-                </div>
-                <button class="btn">Play Pong</button>
-            </div>
-        </div>
+  <div class="categories" id="categoryBar">
+    <button class="cat-btn active" data-cat="All">All Games</button>
+    <button class="cat-btn" data-cat="Ragdoll & Physics">Ragdoll & Physics</button>
+    <button class="cat-btn" data-cat="Action & Fighters">Action & Fighters</button>
+    <button class="cat-btn" data-cat="Racing">Racing</button>
+    <button class="cat-btn" data-cat="Arcade">Arcade</button>
+    <button class="cat-btn" data-cat="Puzzle">Puzzle</button>
+  </div>
 
-        <!-- Active Arcade Screen -->
-        <div class="arcade-screen">
-            <div class="screen-header">
-                <h2 id="current-game-title">Snake Classic</h2>
-                <div class="score-board">SCORE: <span id="score">0</span> | HIGH: <span id="high-score">0</span></div>
-            </div>
-            
-            <canvas id="gameCanvas" width="480" height="360"></canvas>
-            
-            <div class="game-instructions" id="instructions">
-                Use <strong>Arrow Keys</strong> or <strong>W, A, S, D</strong> to steer. Press <strong>Spacebar</strong> to Restart/Pause.
-            </div>
-        </div>
+  <main>
+    <div class="grid" id="gameGrid"></div>
+  </main>
+
+  <!-- Game Player Modal -->
+  <div class="modal" id="playerModal">
+    <div class="modal-bar">
+      <h2 id="modalTitle">Game Title</h2>
+      <div class="modal-actions">
+        <button class="action-btn beat-btn" id="toggleBeatBtn">🏆 Mark as Beaten</button>
+        <button class="action-btn" id="fullscreenBtn">⛶ Fullscreen</button>
+        <button class="action-btn close-btn" id="closeModalBtn">✕ Exit</button>
+      </div>
     </div>
+    <div class="player-area" id="playerArea"></div>
+  </div>
 
-    <script>
-        const canvas = document.getElementById("gameCanvas");
-        const ctx = canvas.getContext("2d");
-        const scoreEl = document.getElementById("score");
-        const highScoreEl = document.getElementById("high-score");
-        const gameTitleEl = document.getElementById("current-game-title");
-        const instructionsEl = document.getElementById("instructions");
+  <script>
+    // Starter catalog (automatically merges with games.json if you add it to your repo!)
+    const starterGames = [
+      {
+        id: "ragdoll-brawl",
+        title: "Ragdoll Physics Duel",
+        category: "Ragdoll & Physics",
+        icon: "🤼",
+        color: "linear-gradient(135deg, #ec4899, #8b5cf6)",
+        type: "builtin-ragdoll"
+      },
+      {
+        id: "example-itch-1",
+        title: "Add Any itch.io / HTML5 Game Here",
+        category: "Action & Fighters",
+        icon: "⚔️",
+        color: "linear-gradient(135deg, #06b6d4, #3b82f6)",
+        url: "about:blank",
+        placeholderInfo: true
+      }
+    ];
 
-        let currentGame = 'snake';
-        let score = 0;
-        let highScore = 0;
-        let gameInterval = null;
-        let isRunning = false;
+    let allGames = [...starterGames];
+    let activeCategory = "All";
+    let currentGame = null;
+    let beatenGames = JSON.parse(localStorage.getItem("nexus_beaten") || "[]");
 
-        // Audio helper using Web Audio API
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        function playTone(freq, type, duration) {
-            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = type;
-            osc.frequency.value = freq;
-            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + duration);
+    // Load extra games from games.json if present in repo
+    fetch("games.json")
+      .then(res => res.ok ? res.json() : [])
+      .then(extra => {
+        if (Array.isArray(extra) && extra.length > 0) {
+          allGames = [starterGames[0], ...extra];
         }
+        renderGrid();
+      })
+      .catch(() => renderGrid());
 
-        // --- SNAKE GAME LOGIC ---
-        const gridSize = 20;
-        const tileCount = canvas.width / gridSize;
-        let snake = [];
-        let food = {x: 5, y: 5};
-        let dx = 1;
-        let dy = 0;
-        let nextDx = 1;
-        let nextDy = 0;
+    function renderGrid() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const grid = document.getElementById("gameGrid");
+      grid.innerHTML = "";
 
-        function initSnake() {
-            snake = [{x: 10, y: 10}, {x: 9, y: 10}, {x: 8, y: 10}];
-            score = 0;
-            dx = 1; dy = 0;
-            nextDx = 1; nextDy = 0;
-            spawnFood();
-        }
+      const filtered = allGames.filter(g => {
+        const matchesCat = activeCategory === "All" || g.category === activeCategory;
+        const matchesSearch = g.title.toLowerCase().includes(query) || g.category.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
 
-        function spawnFood() {
-            food.x = Math.floor(Math.random() * tileCount);
-            food.y = Math.floor(Math.random() * (canvas.height / gridSize));
-            // Ensure food doesn't spawn on snake
-            snake.forEach(part => {
-                if (part.x === food.x && part.y === food.y) spawnFood();
-            });
-        }
+      document.getElementById("totalCount").textContent = allGames.length;
+      document.getElementById("beatenCount").textContent = beatenGames.length;
 
-        function updateSnake() {
-            dx = nextDx;
-            dy = nextDy;
-            const head = {x: snake[0].x + dx, y: snake[0].y + dy};
+      filtered.forEach(game => {
+        const isBeaten = beatenGames.includes(game.id);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="thumb" style="background: ${game.color || 'linear-gradient(135deg, #1e293b, #334155)'}">
+            ${game.icon || "🎮"}
+            ${isBeaten ? '<span class="badge-beaten">🏆 BEATEN</span>' : ''}
+          </div>
+          <div class="card-body">
+            <div class="card-title">${game.title}</div>
+            <div class="card-cat">${game.category}</div>
+          </div>
+        `;
+        card.onclick = () => openGame(game);
+        grid.appendChild(card);
+      });
+    }
 
-            // Wall collision
-            if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= (canvas.height / gridSize)) {
-                gameOver();
-                return;
-            }
+    function openGame(game) {
+      currentGame = game;
+      const modal = document.getElementById("playerModal");
+      const area = document.getElementById("playerArea");
+      document.getElementById("modalTitle").textContent = game.title;
+      updateBeatButton();
+      area.innerHTML = "";
 
-            // Self collision
-            for (let part of snake) {
-                if (head.x === part.x && head.y === part.y) {
-                    gameOver();
-                    return;
-                }
-            }
+      if (game.type === "builtin-ragdoll") {
+        launchRagdollGame(area);
+      } else if (game.placeholderInfo) {
+        area.innerHTML = `
+          <div style="text-align:center; max-width:520px; padding:2rem; background:#121827; border-radius:12px; border:1px solid #263147;">
+            <h3 style="margin-bottom:0.75rem; color:#00e5ff;">How to Load 500+ Real Games Here</h3>
+            <p style="color:#94a3b8; line-height:1.6;">
+              Create a <strong>games.json</strong> file in your GitHub repo and paste embed URLs from <strong>itch.io</strong> (Distribute → Embed) or paths to open-source HTML5 games in a <strong>games/</strong> folder. Every entry automatically appears as a playable card here!
+            </p>
+          </div>`;
+      } else {
+        const iframe = document.createElement("iframe");
+        iframe.src = game.url;
+        iframe.allowFullscreen = true;
+        area.appendChild(iframe);
+      }
 
-            snake.unshift(head);
+      modal.classList.add("open");
+    }
 
-            // Eat food
-            if (head.x === food.x && head.y === food.y) {
-                score += 10;
-                playTone(600, 'square', 0.1);
-                if (score > highScore) { highScore = score; highScoreEl.textContent = highScore; }
-                scoreEl.textContent = score;
-                spawnFood();
-            } else {
-                snake.pop();
-            }
-        }
+    function updateBeatButton() {
+      const btn = document.getElementById("toggleBeatBtn");
+      const isBeaten = currentGame && beatenGames.includes(currentGame.id);
+      btn.classList.toggle("is-beaten", isBeaten);
+      btn.textContent = isBeaten ? "🏆 Beaten! (Click to Undo)" : "🏆 Mark as Beaten";
+    }
 
-        function drawSnake() {
-            ctx.fillStyle = "#020617";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+    document.getElementById("toggleBeatBtn").onclick = () => {
+      if (!currentGame) return;
+      if (beatenGames.includes(currentGame.id)) {
+        beatenGames = beatenGames.filter(id => id !== currentGame.id);
+      } else {
+        beatenGames.push(currentGame.id);
+      }
+      localStorage.setItem("nexus_beaten", JSON.stringify(beatenGames));
+      updateBeatButton();
+      renderGrid();
+    };
 
-            // Draw food
-            ctx.fillStyle = "#f43f5e";
-            ctx.fillRect(food.x * gridSize, food.y * gridSize, gridSize - 2, gridSize - 2);
+    document.getElementById("closeModalBtn").onclick = () => {
+      document.getElementById("playerModal").classList.remove("open");
+      document.getElementById("playerArea").innerHTML = "";
+    };
 
-            // Draw snake
-            snake.forEach((part, index) => {
-                ctx.fillStyle = index === 0 ? "#38bdf8" : "#0284c7";
-                ctx.fillRect(part.x * gridSize, part.y * gridSize, gridSize - 2, gridSize - 2);
-            });
-        }
+    document.getElementById("fullscreenBtn").onclick = () => {
+      const area = document.getElementById("playerArea");
+      if (area.requestFullscreen) area.requestFullscreen();
+    };
 
-        // --- PONG GAME LOGIC ---
-        let paddleHeight = 80;
-        let paddleWidth = 12;
-        let playerY = canvas.height / 2 - paddleHeight / 2;
-        let aiY = canvas.height / 2 - paddleHeight / 2;
-        let ballX = canvas.width / 2;
-        let ballY = canvas.height / 2;
-        let ballSpeedX = 4;
-        let ballSpeedY = 3;
-        let upPressed = false;
-        let downPressed = false;
+    document.getElementById("searchInput").addEventListener("input", renderGrid);
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderGrid();
+      };
+    });
 
-        function initPong() {
-            score = 0;
-            scoreEl.textContent = score;
-            ballX = canvas.width / 2;
-            ballY = canvas.height / 2;
-            ballSpeedX = 4 * (Math.random() > 0.5 ? 1 : -1);
-            ballSpeedY = 3 * (Math.random() > 0.5 ? 1 : -1);
-        }
+    // Built-in Ragdoll Physics Duel Mini-Game
+    function launchRagdollGame(container) {
+      const canvas = document.createElement("canvas");
+      canvas.id = "builtin-ragdoll";
+      canvas.width = 900;
+      canvas.height = 500;
+      container.appendChild(canvas);
+      const ctx = canvas.getContext("2d");
 
-        function updatePong() {
-            if (upPressed && playerY > 0) playerY -= 6;
-            if (downPressed && playerY < canvas.height - paddleHeight) playerY += 6;
+      let p1 = { x: 240, y: 260, vx: 0, vy: 0, angle: 0, vAngle: 0, hp: 100, color: "#00e5ff" };
+      let ai = { x: 660, y: 260, vx: 0, vy: 0, angle: 0, vAngle: 0, hp: 100, color: "#f43f5e" };
+      const keys = {};
 
-            // Simple AI movement
-            let aiCenter = aiY + paddleHeight / 2;
-            if (aiCenter < ballY - 35) aiY += 4;
-            else if (aiCenter > ballY + 35) aiY -= 4;
+      window.onkeydown = e => keys[e.key.toLowerCase()] = true;
+      window.onkeyup = e => keys[e.key.toLowerCase()] = false;
 
-            ballX += ballSpeedX;
-            ballY += ballSpeedY;
+      function drawStickRagdoll(f) {
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.angle);
+        ctx.strokeStyle = f.color;
+        ctx.lineWidth = 6;
+        ctx.lineCap = "round";
 
-            // Wall collisions (top/bottom)
-            if (ballY < 0 || ballY > canvas.height) {
-                ballSpeedY = -ballSpeedY;
-                playTone(200, 'sine', 0.05);
-            }
+        // Torso
+        ctx.beginPath(); ctx.moveTo(0, -35); ctx.lineTo(0, 25); ctx.stroke();
+        // Head
+        ctx.beginPath(); ctx.arc(0, -52, 14, 0, Math.PI * 2); ctx.stroke();
+        // Flailing Arms
+        const armSwing = Math.sin(Date.now() * 0.015 + f.x) * 22;
+        ctx.beginPath(); ctx.moveTo(0, -25); ctx.lineTo(35, -15 + armSwing); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, -25); ctx.lineTo(-30, -10 - armSwing); ctx.stroke();
+        // Legs
+        ctx.beginPath(); ctx.moveTo(0, 25); ctx.lineTo(-18, 65); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, 25); ctx.lineTo(18, 65); ctx.stroke();
+        ctx.restore();
+      }
 
-            // Player paddle collision
-            if (ballX <= 25 && ballY >= playerY && ballY <= playerY + paddleHeight) {
-                ballSpeedX = -ballSpeedX * 1.05;
-                score += 5;
-                if (score > highScore) { highScore = score; highScoreEl.textContent = highScore; }
-                scoreEl.textContent = score;
-                playTone(440, 'triangle', 0.1);
-            }
+      function loop() {
+        if (!document.getElementById("builtin-ragdoll")) return;
+        ctx.fillStyle = "#090d16";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // AI paddle collision
-            if (ballX >= canvas.width - 25 && ballY >= aiY && ballY <= aiY + paddleHeight) {
-                ballSpeedX = -ballSpeedX * 1.05;
-                playTone(330, 'triangle', 0.1);
-            }
+        // Arena Floor
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(80, 410, 740, 20);
 
-            // Out of bounds (Score reset / Game over check)
-            if (ballX < 0 || ballX > canvas.width) {
-                playTone(120, 'sawtooth', 0.3);
-                initPong();
-            }
-        }
+        // Controls (WASD / Arrows + Space to launch-spin)
+        if (keys["a"] || keys["arrowleft"]) { p1.vx -= 0.7; p1.vAngle -= 0.03; }
+        if (keys["d"] || keys["arrowright"]) { p1.vx += 0.7; p1.vAngle += 0.03; }
+        if ((keys["w"] || keys["arrowup"]) && p1.y >= 340) { p1.vy = -13; p1.vAngle += 0.15; }
+        if (keys[" "]) { p1.vAngle += 0.25; p1.vx += (ai.x > p1.x ? 1.4 : -1.4); }
 
-        function drawPong() {
-            ctx.fillStyle = "#020617";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        // AI Behavior
+        ai.vx += (p1.x > ai.x ? 0.35 : -0.35);
+        if (Math.random() < 0.03 && ai.y >= 340) { ai.vy = -12; ai.vAngle -= 0.2; }
 
-            // Net
-            ctx.strokeStyle = "#334155";
-            ctx.setLineDash([5, 5]);
-            ctx.beginPath();
-            ctx.moveTo(canvas.width / 2, 0);
-            ctx.lineTo(canvas.width / 2, canvas.height);
-            ctx.stroke();
-            ctx.setLineDash([]);
+        [p1, ai].forEach(f => {
+          f.vy += 0.55; // Gravity
+          f.x += f.vx; f.y += f.vy;
+          f.vx *= 0.92;
+          f.angle += f.vAngle;
+          f.vAngle *= 0.9;
+          f.vAngle += -f.angle * 0.06; // Spring upright
 
-            // Paddles
-            ctx.fillStyle = "#38bdf8";
-            ctx.fillRect(15, playerY, paddleWidth, paddleHeight);
-            ctx.fillStyle = "#f43f5e";
-            ctx.fillRect(canvas.width - 25, aiY, paddleWidth, paddleHeight);
-
-            // Ball
-            ctx.fillStyle = "#f8fafc";
-            ctx.beginPath();
-            ctx.arc(ballX, ballY, 6, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        // --- GAME CONTROLLER SWITCHER ---
-        function switchGame(gameName) {
-            clearInterval(gameInterval);
-            currentGame = gameName;
-            
-            document.querySelectorAll('.game-card').forEach(c => c.classList.remove('active'));
-            document.getElementById(`card-${gameName}`).classList.add('active');
-
-            if (gameName === 'snake') {
-                gameTitleEl.textContent = "Snake Classic";
-                instructionsEl.innerHTML = "Use <strong>Arrow Keys</strong> or <strong>W, A, S, D</strong> to steer. Press <strong>Spacebar</strong> to Restart.";
-                initSnake();
-                gameInterval = setInterval(() => { updateSnake(); drawSnake(); }, 100);
-            } else if (gameName === 'pong') {
-                gameTitleEl.textContent = "Retro Pong";
-                instructionsEl.innerHTML = "Use <strong>W / S</strong> or <strong>Up / Down Arrows</strong> to move your paddle.";
-                initPong();
-                gameInterval = setInterval(() => { updatePong(); drawPong(); }, 1000 / 60);
-            }
-        }
-
-        function gameOver() {
-            playTone(150, 'sawtooth', 0.4);
-            alert("Game Over! Final Score: " + score);
-            initSnake();
-        }
-
-        // Event Listeners for Keyboard Controls
-        window.addEventListener('keydown', e => {
-            if (e.code === 'Space') {
-                e.preventDefault();
-                if (currentGame === 'snake') initSnake();
-                if (currentGame === 'pong') initPong();
-            }
-
-            if (currentGame === 'snake') {
-                if ((e.key === 'ArrowUp' || e.key === 'w') && dy === 0) { nextDx = 0; nextDy = -1; }
-                if ((e.key === 'ArrowDown' || e.key === 's') && dy === 0) { nextDx = 0; nextDy = 1; }
-                if ((e.key === 'ArrowLeft' || e.key === 'a') && dx === 0) { nextDx = -1; nextDy = 0; }
-                if ((e.key === 'ArrowRight' || e.key === 'd') && dx === 0) { nextDx = 1; nextDy = 0; }
-            } else if (currentGame === 'pong') {
-                if (e.key === 'ArrowUp' || e.key === 'w') upPressed = true;
-                if (e.key === 'ArrowDown' || e.key === 's') downPressed = true;
-            }
+          if (f.y > 345 && f.x > 80 && f.x < 820) { f.y = 345; f.vy = 0; }
         });
 
-        window.addEventListener('keyup', e => {
-            if (currentGame === 'pong') {
-                if (e.key === 'ArrowUp' || e.key === 'w') upPressed = false;
-                if (e.key === 'ArrowDown' || e.key === 's') downPressed = false;
-            }
-        });
+        // Ragdoll Impact Check
+        const dist = Math.hypot(p1.x - ai.x, p1.y - ai.y);
+        if (dist < 65) {
+          const force = (p1.x < ai.x ? 1 : -1) * 14;
+          ai.vx += force; ai.vy = -7; ai.vAngle += 0.35;
+          p1.vx -= force * 0.6; p1.vy = -5;
+          if (Math.abs(p1.vAngle) > 0.12) ai.hp = Math.max(0, ai.hp - 4);
+          else p1.hp = Math.max(0, p1.hp - 2);
+        }
 
-        // Initialize Snake on Load
-        switchGame('snake');
-    </script>
+        drawStickRagdoll(p1);
+        drawStickRagdoll(ai);
+
+        // HUD
+        ctx.fillStyle = "#00e5ff"; ctx.fillRect(40, 30, p1.hp * 2.5, 18);
+        ctx.fillStyle = "#f43f5e"; ctx.fillRect(canvas.width - 290, 30, ai.hp * 2.5, 18);
+        ctx.fillStyle = "#94a3b8"; ctx.font = "15px sans-serif";
+        ctx.fillText("WASD / Arrows to Move & Jump | SPACEBAR to Ragdoll Spin-Kick!", 230, 470);
+
+        if (p1.hp <= 0 || ai.hp <= 0 || p1.y > 520 || ai.y > 520) {
+          const won = ai.hp <= 0 || ai.y > 520;
+          ctx.fillStyle = "#fbbf24"; ctx.font = "bold 34px sans-serif";
+          ctx.fillText(won ? "KNOCKOUT! YOU WIN! (Press R)" : "KO! Press R to Rematch", 240, 220);
+          if (keys["r"]) { p1.hp = 100; ai.hp = 100; p1.x = 240; p1.y = 260; ai.x = 660; ai.y = 260; }
+        }
+
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+  </script>
 </body>
 </html>
