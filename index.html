@@ -3,29 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS ARCADE | Browser Games</title>
+  <title>NEXUS ARCADE | Pro Browser Gaming Hub</title>
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #121827;
-      --surface-hover: #1b2438;
-      --border: #263147;
+      --bg: #070b14;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #283548;
       --primary: #00e5ff;
       --secondary: #8b5cf6;
       --gold: #fbbf24;
-      --text: #f1f5f9;
+      --success: #10b981;
+      --danger: #f43f5e;
+      --text: #f8fafc;
       --muted: #94a3b8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
-    /* Top Navbar */
     nav {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(9, 13, 22, 0.92); backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7, 11, 20, 0.92); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 0.9rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
     }
 
@@ -36,100 +37,91 @@
     }
 
     .search-box {
-      flex: 1; max-width: 420px; min-width: 220px;
+      flex: 1; max-width: 400px; min-width: 200px;
       background: var(--surface); border: 1px solid var(--border);
-      color: var(--text); padding: 0.6rem 1rem; border-radius: 999px;
-      outline: none; font-size: 0.95rem;
+      color: var(--text); padding: 0.55rem 1rem; border-radius: 999px; outline: none;
     }
     .search-box:focus { border-color: var(--primary); }
 
-    .trophy-tracker {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 0.5rem 1rem; border-radius: 999px;
-      font-size: 0.9rem; font-weight: 700; color: var(--gold);
-      display: flex; align-items: center; gap: 0.5rem;
+    .trophy-pill {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(245, 158, 11, 0.05));
+      border: 1px solid var(--gold); color: var(--gold);
+      padding: 0.45rem 1rem; border-radius: 999px; font-weight: 800; font-size: 0.9rem;
     }
 
-    /* Category Pills */
     .categories {
-      max-width: 1300px; margin: 1.25rem auto 0; padding: 0 1.5rem;
-      display: flex; gap: 0.6rem; overflow-x: auto; padding-bottom: 0.5rem;
+      max-width: 1280px; margin: 1.2rem auto 0; padding: 0 1.5rem;
+      display: flex; gap: 0.55rem; overflow-x: auto; padding-bottom: 0.4rem;
     }
 
     .cat-btn {
-      background: var(--surface); color: var(--muted);
-      border: 1px solid var(--border); padding: 0.5rem 1.1rem;
-      border-radius: 999px; cursor: pointer; font-weight: 600; white-space: nowrap;
-      transition: 0.2s;
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 0.45rem 1rem; border-radius: 999px; cursor: pointer; font-weight: 600; white-space: nowrap;
+      transition: 0.15s;
     }
-    .cat-btn:hover, .cat-btn.active {
-      background: var(--primary); color: #050811; border-color: var(--primary);
-    }
+    .cat-btn:hover, .cat-btn.active { background: var(--primary); color: #050811; border-color: var(--primary); }
 
-    /* Game Grid */
-    main { max-width: 1300px; margin: 1.25rem auto 3rem; padding: 0 1.5rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.25rem;
-    }
+    main { max-width: 1280px; margin: 1.25rem auto 3rem; padding: 0 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.2rem; }
 
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; overflow: hidden; cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; cursor: pointer; transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
       display: flex; flex-direction: column; position: relative;
     }
     .card:hover {
-      transform: translateY(-5px); border-color: var(--primary);
+      transform: translateY(-4px); border-color: var(--primary);
       box-shadow: 0 12px 24px -8px rgba(0, 229, 255, 0.25);
     }
+    .card.beaten-card { border-color: rgba(251, 191, 36, 0.6); }
 
     .thumb {
-      height: 135px; display: flex; align-items: center; justify-content: center;
-      font-size: 3rem; font-weight: 900; color: rgba(255,255,255,0.9);
-      position: relative;
+      height: 130px; display: flex; align-items: center; justify-content: center;
+      font-size: 3.1rem; position: relative;
     }
 
     .badge-beaten {
       position: absolute; top: 10px; right: 10px;
-      background: rgba(9, 13, 22, 0.85); color: var(--gold);
-      border: 1px solid var(--gold); border-radius: 999px;
-      padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 700;
+      background: rgba(7, 11, 20, 0.9); color: var(--gold); border: 1px solid var(--gold);
+      border-radius: 999px; padding: 0.2rem 0.6rem; font-size: 0.72rem; font-weight: 800;
     }
 
-    .card-body { padding: 0.9rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .card-body { padding: 0.9rem; display: flex; flex-direction: column; gap: 0.3rem; }
     .card-title { font-size: 1.05rem; font-weight: 700; }
-    .card-cat { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .card-goal { font-size: 0.8rem; color: var(--primary); font-weight: 600; }
+    .card-cat { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
 
-    /* Player Modal */
     .modal {
-      position: fixed; inset: 0; background: rgba(5, 8, 17, 0.95);
+      position: fixed; inset: 0; background: rgba(4, 7, 15, 0.96);
       z-index: 100; display: none; flex-direction: column;
     }
     .modal.open { display: flex; }
 
     .modal-bar {
       background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
+      padding: 0.7rem 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem;
+      justify-content: space-between; align-items: center;
     }
-    .modal-actions { display: flex; gap: 0.75rem; align-items: center; }
 
-    .action-btn {
-      background: var(--surface-hover); color: var(--text);
-      border: 1px solid var(--border); padding: 0.5rem 1rem;
-      border-radius: 8px; cursor: pointer; font-weight: 600;
+    .modal-actions { display: flex; gap: 0.6rem; align-items: center; }
+
+    .btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
     }
-    .action-btn.beat-btn.is-beaten { background: var(--gold); color: #090d16; border-color: var(--gold); }
-    .action-btn.close-btn { background: #ef4444; border-color: #ef4444; color: white; }
+    .btn:hover { border-color: var(--primary); }
+    .btn.gold.active { background: var(--gold); color: #070b14; border-color: var(--gold); }
+    .btn.exit { background: var(--danger); border-color: var(--danger); color: #fff; }
 
-    .player-area {
+    .stage {
       flex: 1; display: flex; align-items: center; justify-content: center;
-      padding: 1rem; overflow: hidden;
+      padding: 1rem; overflow: hidden; position: relative;
     }
-    iframe, #builtin-ragdoll {
-      width: 100%; height: 100%; max-width: 1200px;
-      border: 2px solid var(--border); border-radius: 12px; background: #000;
+
+    canvas, iframe {
+      width: 100%; max-width: 920px; aspect-ratio: 800 / 480; max-height: 82vh;
+      background: #04070f; border: 2px solid var(--border); border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.75);
     }
   </style>
 </head>
@@ -137,14 +129,14 @@
 
   <nav>
     <div class="logo">NEXUS ARCADE</div>
-    <input type="text" id="searchInput" class="search-box" placeholder="Search games (e.g. Ragdoll, Fighter, Drift)..." />
-    <div class="trophy-tracker">🏆 Beaten: <span id="beatenCount">0</span> / <span id="totalCount">0</span></div>
+    <input type="text" id="searchInput" class="search-box" placeholder="Search games..." />
+    <div class="trophy-pill">🏆 Beaten: <span id="beatenCount">0</span> / <span id="totalCount">0</span></div>
   </nav>
 
-  <div class="categories" id="categoryBar">
+  <div class="categories" id="catBar">
     <button class="cat-btn active" data-cat="All">All Games</button>
-    <button class="cat-btn" data-cat="Ragdoll & Physics">Ragdoll & Physics</button>
-    <button class="cat-btn" data-cat="Action & Fighters">Action & Fighters</button>
+    <button class="cat-btn" data-cat="Ragdoll & Fighters">Ragdoll & Fighters</button>
+    <button class="cat-btn" data-cat="Action & Shooters">Action & Shooters</button>
     <button class="cat-btn" data-cat="Racing">Racing</button>
     <button class="cat-btn" data-cat="Arcade">Arcade</button>
     <button class="cat-btn" data-cat="Puzzle">Puzzle</button>
@@ -154,255 +146,828 @@
     <div class="grid" id="gameGrid"></div>
   </main>
 
-  <!-- Game Player Modal -->
-  <div class="modal" id="playerModal">
+  <div class="modal" id="modal">
     <div class="modal-bar">
-      <h2 id="modalTitle">Game Title</h2>
+      <div>
+        <strong id="mTitle" style="font-size:1.15rem;">Game</strong>
+        <span id="mGoal" style="margin-left:0.75rem; font-size:0.85rem; color:var(--primary);"></span>
+      </div>
       <div class="modal-actions">
-        <button class="action-btn beat-btn" id="toggleBeatBtn">🏆 Mark as Beaten</button>
-        <button class="action-btn" id="fullscreenBtn">⛶ Fullscreen</button>
-        <button class="action-btn close-btn" id="closeModalBtn">✕ Exit</button>
+        <button class="btn" id="restartBtn">↻ Restart</button>
+        <button class="btn gold" id="beatBtn">🏆 Mark Beaten</button>
+        <button class="btn" id="fsBtn">⛶ Fullscreen</button>
+        <button class="btn exit" id="closeBtn">✕ Exit</button>
       </div>
     </div>
-    <div class="player-area" id="playerArea"></div>
+    <div class="stage" id="stage"></div>
   </div>
 
   <script>
-    // Starter catalog (automatically merges with games.json if you add it to your repo!)
-    const starterGames = [
-      {
-        id: "ragdoll-brawl",
-        title: "Ragdoll Physics Duel",
-        category: "Ragdoll & Physics",
-        icon: "🤼",
-        color: "linear-gradient(135deg, #ec4899, #8b5cf6)",
-        type: "builtin-ragdoll"
-      },
-      {
-        id: "example-itch-1",
-        title: "Add Any itch.io / HTML5 Game Here",
-        category: "Action & Fighters",
-        icon: "⚔️",
-        color: "linear-gradient(135deg, #06b6d4, #3b82f6)",
-        url: "about:blank",
-        placeholderInfo: true
-      }
+    // Web Audio Sound Synthesizer
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function sfx(freq, type = 'sine', dur = 0.09, vol = 0.08) {
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function fanfare() {
+      [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => sfx(f, 'triangle', 0.18, 0.12), i * 90));
+    }
+
+    // Master Game Catalog (12 Built-In Playable Games + auto-loads games.json if added)
+    const builtInGames = [
+      { id: "ragdoll", title: "Ragdoll Physics Brawl", cat: "Ragdoll & Fighters", goal: "KO all 3 Champions", icon: "🤼", bg: "linear-gradient(135deg,#ec4899,#8b5cf6)" },
+      { id: "sword", title: "Stickman Sword Duel", cat: "Ragdoll & Fighters", goal: "Win 3 Gladiator Duels", icon: "⚔️", bg: "linear-gradient(135deg,#f43f5e,#f97316)" },
+      { id: "tanks", title: "Tank Arena Showdown", cat: "Action & Shooters", goal: "Destroy 5 Enemy Tanks", icon: "🛡️", bg: "linear-gradient(135deg,#10b981,#047857)" },
+      { id: "space", title: "Galactica Boss Rush", cat: "Action & Shooters", goal: "Defeat the Mothership", icon: "🚀", bg: "linear-gradient(135deg,#3b82f6,#1d4ed8)" },
+      { id: "asteroids", title: "Asteroid Miner 360", cat: "Action & Shooters", goal: "Clear the Asteroid Sector", icon: "☄️", bg: "linear-gradient(135deg,#6366f1,#312e81)" },
+      { id: "racer", title: "Neon Drift Racer", cat: "Racing", goal: "Reach 2,000m Finish", icon: "🏎️", bg: "linear-gradient(135deg,#06b6d4,#0284c7)" },
+      { id: "jet", title: "Cavern Jet Escape", cat: "Racing", goal: "Fly 1,500m to Escape", icon: "🔥", bg: "linear-gradient(135deg,#f59e0b,#b45309)" },
+      { id: "breaker", title: "Cyber Brick Breaker", cat: "Arcade", goal: "Smash All 40 Bricks", icon: "🧱", bg: "linear-gradient(135deg,#a855f7,#6b21a8)" },
+      { id: "snake", title: "Cyber Snake DX", cat: "Arcade", goal: "Score 150 Points", icon: "🐍", bg: "linear-gradient(135deg,#22c55e,#15803d)" },
+      { id: "pong", title: "Cyber Pong: Pro AI", cat: "Arcade", goal: "First to 7 Points", icon: "🏓", bg: "linear-gradient(135deg,#0ea5e9,#0369a1)" },
+      { id: "g2048", title: "512 Neon Matrix", cat: "Puzzle", goal: "Merge a 512 Tile", icon: "🔢", bg: "linear-gradient(135deg,#eab308,#ca8a04)" },
+      { id: "mines", title: "Tactical Minesweeper", cat: "Puzzle", goal: "Clear All Safe Tiles", icon: "💣", bg: "linear-gradient(135deg,#64748b,#334155)" }
     ];
 
-    let allGames = [...starterGames];
-    let activeCategory = "All";
-    let currentGame = null;
-    let beatenGames = JSON.parse(localStorage.getItem("nexus_beaten") || "[]");
+    let games = [...builtInGames];
+    let activeCat = "All";
+    let activeGame = null;
+    let rafId = null;
+    let beaten = JSON.parse(localStorage.getItem("nexus_beaten_v2") || "[]");
 
-    // Load extra games from games.json if present in repo
-    fetch("games.json")
-      .then(res => res.ok ? res.json() : [])
-      .then(extra => {
-        if (Array.isArray(extra) && extra.length > 0) {
-          allGames = [starterGames[0], ...extra];
-        }
-        renderGrid();
-      })
-      .catch(() => renderGrid());
+    // Optional external games.json loader for adding unlimited itch.io / HTML5 URLs
+    fetch("games.json").then(r => r.ok ? r.json() : []).then(list => {
+      if (Array.isArray(list) && list.length) games = [...builtInGames, ...list];
+      renderGrid();
+    }).catch(() => renderGrid());
 
     function renderGrid() {
-      const query = document.getElementById("searchInput").value.toLowerCase();
+      const q = document.getElementById("searchInput").value.toLowerCase();
       const grid = document.getElementById("gameGrid");
       grid.innerHTML = "";
+      document.getElementById("totalCount").textContent = games.length;
+      document.getElementById("beatenCount").textContent = beaten.length;
 
-      const filtered = allGames.filter(g => {
-        const matchesCat = activeCategory === "All" || g.category === activeCategory;
-        const matchesSearch = g.title.toLowerCase().includes(query) || g.category.toLowerCase().includes(query);
-        return matchesCat && matchesSearch;
-      });
-
-      document.getElementById("totalCount").textContent = allGames.length;
-      document.getElementById("beatenCount").textContent = beatenGames.length;
-
-      filtered.forEach(game => {
-        const isBeaten = beatenGames.includes(game.id);
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="thumb" style="background: ${game.color || 'linear-gradient(135deg, #1e293b, #334155)'}">
-            ${game.icon || "🎮"}
-            ${isBeaten ? '<span class="badge-beaten">🏆 BEATEN</span>' : ''}
-          </div>
-          <div class="card-body">
-            <div class="card-title">${game.title}</div>
-            <div class="card-cat">${game.category}</div>
-          </div>
-        `;
-        card.onclick = () => openGame(game);
-        grid.appendChild(card);
-      });
+      games.filter(g => (activeCat === "All" || g.cat === activeCat) && (g.title.toLowerCase().includes(q) || g.cat.toLowerCase().includes(q)))
+        .forEach(g => {
+          const isBeaten = beaten.includes(g.id);
+          const card = document.createElement("div");
+          card.className = "card" + (isBeaten ? " beaten-card" : "");
+          card.innerHTML = `
+            <div class="thumb" style="background:${g.bg || '#1e293b'}">
+              ${g.icon || "🎮"}
+              ${isBeaten ? '<span class="badge-beaten">🏆 BEATEN</span>' : ''}
+            </div>
+            <div class="card-body">
+              <div class="card-title">${g.title}</div>
+              <div class="card-goal">Goal: ${g.goal || "Beat the High Score"}</div>
+              <div class="card-cat">${g.cat}</div>
+            </div>`;
+          card.onclick = () => launchGame(g);
+          grid.appendChild(card);
+        });
     }
 
-    function openGame(game) {
-      currentGame = game;
-      const modal = document.getElementById("playerModal");
-      const area = document.getElementById("playerArea");
-      document.getElementById("modalTitle").textContent = game.title;
-      updateBeatButton();
-      area.innerHTML = "";
-
-      if (game.type === "builtin-ragdoll") {
-        launchRagdollGame(area);
-      } else if (game.placeholderInfo) {
-        area.innerHTML = `
-          <div style="text-align:center; max-width:520px; padding:2rem; background:#121827; border-radius:12px; border:1px solid #263147;">
-            <h3 style="margin-bottom:0.75rem; color:#00e5ff;">How to Load 500+ Real Games Here</h3>
-            <p style="color:#94a3b8; line-height:1.6;">
-              Create a <strong>games.json</strong> file in your GitHub repo and paste embed URLs from <strong>itch.io</strong> (Distribute → Embed) or paths to open-source HTML5 games in a <strong>games/</strong> folder. Every entry automatically appears as a playable card here!
-            </p>
-          </div>`;
-      } else {
-        const iframe = document.createElement("iframe");
-        iframe.src = game.url;
-        iframe.allowFullscreen = true;
-        area.appendChild(iframe);
-      }
-
-      modal.classList.add("open");
-    }
-
-    function updateBeatButton() {
-      const btn = document.getElementById("toggleBeatBtn");
-      const isBeaten = currentGame && beatenGames.includes(currentGame.id);
-      btn.classList.toggle("is-beaten", isBeaten);
-      btn.textContent = isBeaten ? "🏆 Beaten! (Click to Undo)" : "🏆 Mark as Beaten";
-    }
-
-    document.getElementById("toggleBeatBtn").onclick = () => {
-      if (!currentGame) return;
-      if (beatenGames.includes(currentGame.id)) {
-        beatenGames = beatenGames.filter(id => id !== currentGame.id);
-      } else {
-        beatenGames.push(currentGame.id);
-      }
-      localStorage.setItem("nexus_beaten", JSON.stringify(beatenGames));
-      updateBeatButton();
-      renderGrid();
-    };
-
-    document.getElementById("closeModalBtn").onclick = () => {
-      document.getElementById("playerModal").classList.remove("open");
-      document.getElementById("playerArea").innerHTML = "";
-    };
-
-    document.getElementById("fullscreenBtn").onclick = () => {
-      const area = document.getElementById("playerArea");
-      if (area.requestFullscreen) area.requestFullscreen();
-    };
-
-    document.getElementById("searchInput").addEventListener("input", renderGrid);
-    document.querySelectorAll(".cat-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCategory = btn.dataset.cat;
+    function markBeaten(id, auto = false) {
+      if (!beaten.includes(id)) {
+        beaten.push(id);
+        localStorage.setItem("nexus_beaten_v2", JSON.stringify(beaten));
+        if (auto) fanfare();
         renderGrid();
-      };
+        updateBeatBtn();
+      }
+    }
+
+    function updateBeatBtn() {
+      const btn = document.getElementById("beatBtn");
+      const isB = activeGame && beaten.includes(activeGame.id);
+      btn.classList.toggle("active", isB);
+      btn.textContent = isB ? "🏆 Beaten!" : "🏆 Mark Beaten";
+    }
+
+    function stopCurrent() {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      window.onkeydown = null;
+      window.onkeyup = null;
+    }
+
+    function launchGame(g) {
+      stopCurrent();
+      activeGame = g;
+      document.getElementById("mTitle").textContent = g.title;
+      document.getElementById("mGoal").textContent = "Goal: " + (g.goal || "Win");
+      updateBeatBtn();
+      const stage = document.getElementById("stage");
+      stage.innerHTML = "";
+      document.getElementById("modal").classList.add("open");
+
+      if (g.url) {
+        const ifr = document.createElement("iframe");
+        ifr.src = g.url; ifr.allowFullscreen = true;
+        stage.appendChild(ifr);
+        return;
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 800; canvas.height = 480;
+      stage.appendChild(canvas);
+      const ctx = canvas.getContext("2d");
+      engines[g.id](canvas, ctx, () => markBeaten(g.id, true));
+    }
+
+    document.getElementById("closeBtn").onclick = () => { stopCurrent(); document.getElementById("modal").classList.remove("open"); };
+    document.getElementById("restartBtn").onclick = () => { if (activeGame) launchGame(activeGame); };
+    document.getElementById("fsBtn").onclick = () => document.getElementById("stage").requestFullscreen?.();
+    document.getElementById("beatBtn").onclick = () => {
+      if (!activeGame) return;
+      if (beaten.includes(activeGame.id)) beaten = beaten.filter(x => x !== activeGame.id);
+      else beaten.push(activeGame.id);
+      localStorage.setItem("nexus_beaten_v2", JSON.stringify(beaten));
+      updateBeatBtn(); renderGrid();
+    };
+
+    document.getElementById("searchInput").oninput = renderGrid;
+    document.querySelectorAll(".cat-btn").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".cat-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); activeCat = b.dataset.cat; renderGrid();
     });
 
-    // Built-in Ragdoll Physics Duel Mini-Game
-    function launchRagdollGame(container) {
-      const canvas = document.createElement("canvas");
-      canvas.id = "builtin-ragdoll";
-      canvas.width = 900;
-      canvas.height = 500;
-      container.appendChild(canvas);
-      const ctx = canvas.getContext("2d");
+    // ==================== 12 GAME ENGINES ====================
+    const engines = {
+      // 1. RAGDOLL PHYSICS BRAWL
+      ragdoll(c, ctx, onWin) {
+        const keys = {};
+        window.onkeydown = e => keys[e.key.toLowerCase()] = true;
+        window.onkeyup = e => keys[e.key.toLowerCase()] = false;
+        let round = 1, wonAll = false;
+        let p1 = { x: 220, y: 300, vx: 0, vy: 0, a: 0, va: 0, hp: 100, col: "#00e5ff" };
+        let ai = { x: 580, y: 300, vx: 0, vy: 0, a: 0, va: 0, hp: 100, col: "#f43f5e", spd: 0.35 };
 
-      let p1 = { x: 240, y: 260, vx: 0, vy: 0, angle: 0, vAngle: 0, hp: 100, color: "#00e5ff" };
-      let ai = { x: 660, y: 260, vx: 0, vy: 0, angle: 0, vAngle: 0, hp: 100, color: "#f43f5e" };
-      const keys = {};
+        function resetRound(r) {
+          round = r;
+          p1 = { x: 220, y: 300, vx: 0, vy: 0, a: 0, va: 0, hp: 100, col: "#00e5ff" };
+          ai = { x: 580, y: 300, vx: 0, vy: 0, a: 0, va: 0, hp: 90 + r * 30, maxHp: 90 + r * 30, col: r === 3 ? "#fbbf24" : "#f43f5e", spd: 0.3 + r * 0.12 };
+        }
+        resetRound(1);
 
-      window.onkeydown = e => keys[e.key.toLowerCase()] = true;
-      window.onkeyup = e => keys[e.key.toLowerCase()] = false;
-
-      function drawStickRagdoll(f) {
-        ctx.save();
-        ctx.translate(f.x, f.y);
-        ctx.rotate(f.angle);
-        ctx.strokeStyle = f.color;
-        ctx.lineWidth = 6;
-        ctx.lineCap = "round";
-
-        // Torso
-        ctx.beginPath(); ctx.moveTo(0, -35); ctx.lineTo(0, 25); ctx.stroke();
-        // Head
-        ctx.beginPath(); ctx.arc(0, -52, 14, 0, Math.PI * 2); ctx.stroke();
-        // Flailing Arms
-        const armSwing = Math.sin(Date.now() * 0.015 + f.x) * 22;
-        ctx.beginPath(); ctx.moveTo(0, -25); ctx.lineTo(35, -15 + armSwing); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(0, -25); ctx.lineTo(-30, -10 - armSwing); ctx.stroke();
-        // Legs
-        ctx.beginPath(); ctx.moveTo(0, 25); ctx.lineTo(-18, 65); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(0, 25); ctx.lineTo(18, 65); ctx.stroke();
-        ctx.restore();
-      }
-
-      function loop() {
-        if (!document.getElementById("builtin-ragdoll")) return;
-        ctx.fillStyle = "#090d16";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        // Arena Floor
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(80, 410, 740, 20);
-
-        // Controls (WASD / Arrows + Space to launch-spin)
-        if (keys["a"] || keys["arrowleft"]) { p1.vx -= 0.7; p1.vAngle -= 0.03; }
-        if (keys["d"] || keys["arrowright"]) { p1.vx += 0.7; p1.vAngle += 0.03; }
-        if ((keys["w"] || keys["arrowup"]) && p1.y >= 340) { p1.vy = -13; p1.vAngle += 0.15; }
-        if (keys[" "]) { p1.vAngle += 0.25; p1.vx += (ai.x > p1.x ? 1.4 : -1.4); }
-
-        // AI Behavior
-        ai.vx += (p1.x > ai.x ? 0.35 : -0.35);
-        if (Math.random() < 0.03 && ai.y >= 340) { ai.vy = -12; ai.vAngle -= 0.2; }
-
-        [p1, ai].forEach(f => {
-          f.vy += 0.55; // Gravity
-          f.x += f.vx; f.y += f.vy;
-          f.vx *= 0.92;
-          f.angle += f.vAngle;
-          f.vAngle *= 0.9;
-          f.vAngle += -f.angle * 0.06; // Spring upright
-
-          if (f.y > 345 && f.x > 80 && f.x < 820) { f.y = 345; f.vy = 0; }
-        });
-
-        // Ragdoll Impact Check
-        const dist = Math.hypot(p1.x - ai.x, p1.y - ai.y);
-        if (dist < 65) {
-          const force = (p1.x < ai.x ? 1 : -1) * 14;
-          ai.vx += force; ai.vy = -7; ai.vAngle += 0.35;
-          p1.vx -= force * 0.6; p1.vy = -5;
-          if (Math.abs(p1.vAngle) > 0.12) ai.hp = Math.max(0, ai.hp - 4);
-          else p1.hp = Math.max(0, p1.hp - 2);
+        function drawGuy(f, scale = 1) {
+          ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.a); ctx.scale(scale, scale);
+          ctx.strokeStyle = f.col; ctx.lineWidth = 6; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(0, 22); ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, -45, 13, 0, 7); ctx.stroke();
+          const sw = Math.sin(Date.now() * 0.02 + f.x) * 20;
+          ctx.beginPath(); ctx.moveTo(0, -20); ctx.lineTo(32, -10 + sw); ctx.moveTo(0, -20); ctx.lineTo(-28, -10 - sw); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, 22); ctx.lineTo(-16, 58); ctx.moveTo(0, 22); ctx.lineTo(16, 58); ctx.stroke();
+          ctx.restore();
         }
 
-        drawStickRagdoll(p1);
-        drawStickRagdoll(ai);
+        function loop() {
+          ctx.fillStyle = "#070b14"; ctx.fillRect(0, 0, 800, 480);
+          ctx.fillStyle = "#1e293b"; ctx.fillRect(90, 390, 620, 22);
 
-        // HUD
-        ctx.fillStyle = "#00e5ff"; ctx.fillRect(40, 30, p1.hp * 2.5, 18);
-        ctx.fillStyle = "#f43f5e"; ctx.fillRect(canvas.width - 290, 30, ai.hp * 2.5, 18);
-        ctx.fillStyle = "#94a3b8"; ctx.font = "15px sans-serif";
-        ctx.fillText("WASD / Arrows to Move & Jump | SPACEBAR to Ragdoll Spin-Kick!", 230, 470);
+          if (!wonAll && p1.hp > 0) {
+            if (keys["a"] || keys["arrowleft"]) { p1.vx -= 0.7; p1.va -= 0.03; }
+            if (keys["d"] || keys["arrowright"]) { p1.vx += 0.7; p1.va += 0.03; }
+            if ((keys["w"] || keys["arrowup"]) && p1.y >= 330) { p1.vy = -13; p1.va += 0.15; sfx(260); }
+            if (keys[" "]) { p1.va += 0.28; p1.vx += (ai.x > p1.x ? 1.3 : -1.3); }
 
-        if (p1.hp <= 0 || ai.hp <= 0 || p1.y > 520 || ai.y > 520) {
-          const won = ai.hp <= 0 || ai.y > 520;
-          ctx.fillStyle = "#fbbf24"; ctx.font = "bold 34px sans-serif";
-          ctx.fillText(won ? "KNOCKOUT! YOU WIN! (Press R)" : "KO! Press R to Rematch", 240, 220);
-          if (keys["r"]) { p1.hp = 100; ai.hp = 100; p1.x = 240; p1.y = 260; ai.x = 660; ai.y = 260; }
+            ai.vx += (p1.x > ai.x ? ai.spd : -ai.spd);
+            if (Math.random() < 0.03 && ai.y >= 330) { ai.vy = -12; ai.va -= 0.2; }
+          }
+
+          [p1, ai].forEach(f => {
+            f.vy += 0.55; f.x += f.vx; f.y += f.vy; f.vx *= 0.91;
+            f.a += f.va; f.va *= 0.89; f.va += -f.a * 0.06;
+            if (f.y > 332 && f.x > 90 && f.x < 710) { f.y = 332; f.vy = 0; }
+          });
+
+          if (Math.hypot(p1.x - ai.x, p1.y - ai.y) < 62 && p1.hp > 0 && ai.hp > 0) {
+            const dir = p1.x < ai.x ? 1 : -1;
+            ai.vx += dir * 13; ai.vy = -6; ai.va += 0.35;
+            p1.vx -= dir * 8; p1.vy = -4;
+            sfx(150, 'square', 0.08);
+            if (Math.abs(p1.va) > 0.12) ai.hp -= 8; else p1.hp -= 5;
+          }
+
+          drawGuy(p1, 1);
+          drawGuy(ai, round === 3 ? 1.2 : 1);
+
+          // HUD
+          ctx.fillStyle = "#00e5ff"; ctx.fillRect(30, 25, Math.max(0, p1.hp) * 2.2, 16);
+          ctx.fillStyle = ai.col; ctx.fillRect(550, 25, Math.max(0, (ai.hp / ai.maxHp) * 220), 16);
+          ctx.fillStyle = "#fff"; ctx.font = "bold 16px sans-serif";
+          ctx.fillText(`CHAMPION ${round} / 3`, 340, 38);
+          ctx.fillStyle = "#94a3b8"; ctx.font = "14px sans-serif";
+          ctx.fillText("A/D Move | W Jump | SPACEBAR Spin-Kick!", 260, 455);
+
+          if (ai.hp <= 0 || ai.y > 500) {
+            if (round < 3) { sfx(500, 'triangle', 0.2); resetRound(round + 1); }
+            else if (!wonAll) { wonAll = true; onWin(); }
+          }
+          if (wonAll) {
+            ctx.fillStyle = "#fbbf24"; ctx.font = "bold 32px sans-serif";
+            ctx.fillText("🏆 ALL CHAMPIONS DEFEATED! YOU WIN!", 110, 200);
+          } else if (p1.hp <= 0 || p1.y > 500) {
+            ctx.fillStyle = "#f43f5e"; ctx.font = "bold 30px sans-serif";
+            ctx.fillText("KNOCKED OUT! Click Restart to Try Again", 130, 200);
+          }
+          rafId = requestAnimationFrame(loop);
+        }
+        loop();
+      },
+
+      // 2. STICKMAN SWORD DUEL
+      sword(c, ctx, onWin) {
+        const keys = {};
+        window.onkeydown = e => keys[e.key.toLowerCase()] = true;
+        window.onkeyup = e => keys[e.key.toLowerCase()] = false;
+        let round = 1, won = false;
+        let p = { x: 200, y: 340, vy: 0, sa: -0.5, sv: 0, hp: 100 };
+        let e = { x: 600, y: 340, vy: 0, sa: 3.6, sv: 0, hp: 100 };
+
+        function loop() {
+          ctx.fillStyle = "#070b14"; ctx.fillRect(0, 0, 800, 480);
+          ctx.fillStyle = "#1e293b"; ctx.fillRect(0, 400, 800, 80);
+
+          if (!won && p.hp > 0) {
+            if (keys["a"] || keys["arrowleft"]) p.x = Math.max(40, p.x - 5);
+            if (keys["d"] || keys["arrowright"]) p.x = Math.min(760, p.x + 5);
+            if ((keys["w"] || keys["arrowup"]) && p.y >= 340) { p.vy = -12; sfx(280); }
+            if (keys[" "]) p.sv = 0.35;
+          }
+
+          p.vy += 0.6; p.y = Math.min(340, p.y + p.vy);
+          p.sa += p.sv; p.sv *= 0.88;
+          if (!keys[" "]) p.sa += (-0.4 - p.sa) * 0.1;
+
+          // AI movement & swing
+          const dist = p.x - e.x;
+          if (!won && p.hp > 0) {
+            e.x += Math.sign(dist) * (2.2 + round * 0.6);
+            if (Math.abs(dist) < 120 && Math.random() < 0.08) e.sv = -0.35;
+          }
+          e.sa += e.sv; e.sv *= 0.88;
+          if (Math.abs(e.sv) < 0.02) e.sa += (3.5 - e.sa) * 0.1;
+
+          // Sword tip positions
+          const pTip = { x: p.x + Math.cos(p.sa) * 75, y: p.y - 10 + Math.sin(p.sa) * 75 };
+          const eTip = { x: e.x + Math.cos(e.sa) * 75, y: e.y - 10 + Math.sin(e.sa) * 75 };
+
+          if (Math.hypot(pTip.x - e.x, pTip.y - e.y) < 38 && Math.abs(p.sv) > 0.12) {
+            e.hp -= 4; e.x += 25; sfx(600, 'sawtooth', 0.06);
+          }
+          if (Math.hypot(eTip.x - p.x, eTip.y - p.y) < 38 && Math.abs(e.sv) > 0.12) {
+            p.hp -= 3; p.x -= 20; sfx(180, 'sawtooth', 0.06);
+          }
+
+          // Draw Fighters + Blades
+          [[p, "#00e5ff", pTip], [e, "#f43f5e", eTip]].forEach(([f, col, tip]) => {
+            ctx.strokeStyle = col; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.arc(f.x, f.y - 42, 12, 0, 7);
+            ctx.moveTo(f.x, f.y - 30); ctx.lineTo(f.x, f.y + 20);
+            ctx.moveTo(f.x, f.y + 20); ctx.lineTo(f.x - 14, f.y + 60);
+            ctx.moveTo(f.x, f.y + 20); ctx.lineTo(f.x + 14, f.y + 60); ctx.stroke();
+            ctx.strokeStyle = "#fff"; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(f.x, f.y - 10); ctx.lineTo(tip.x, tip.y); ctx.stroke();
+          });
+
+          ctx.fillStyle = "#00e5ff"; ctx.fillRect(30, 25, Math.max(0, p.hp) * 2, 16);
+          ctx.fillStyle = "#f43f5e"; ctx.fillRect(570, 25, Math.max(0, e.hp) * 2, 16);
+          ctx.fillStyle = "#fff"; ctx.font = "bold 16px sans-serif";
+          ctx.fillText(`DUEL ${round} / 3`, 355, 38);
+          ctx.fillStyle = "#94a3b8"; ctx.font = "14px sans-serif";
+          ctx.fillText("A/D Move | W Jump | SPACEBAR Slash Sword!", 255, 450);
+
+          if (e.hp <= 0) {
+            if (round < 3) { round++; p.hp = 100; e.hp = 100 + round * 25; e.x = 620; sfx(520); }
+            else if (!won) { won = true; onWin(); }
+          }
+          if (won) {
+            ctx.fillStyle = "#fbbf24"; ctx.font = "bold 32px sans-serif";
+            ctx.fillText("🏆 GRAND SWORDMASTER! YOU WIN!", 140, 200);
+          } else if (p.hp <= 0) {
+            ctx.fillStyle = "#f43f5e"; ctx.font = "bold 30px sans-serif";
+            ctx.fillText("DEFEATED! Click Restart", 230, 200);
+          }
+          rafId = requestAnimationFrame(loop);
+        }
+        loop();
+      },
+
+      // 3. TANK ARENA SHOWDOWN
+      tanks(c, ctx, onWin) {
+        const keys = {};
+        window.onkeydown = e => { keys[e.key.toLowerCase()] = true; if (e.key === " ") fire(p, "#00e5ff"); };
+        window.onkeyup = e => keys[e.key.toLowerCase()] = false;
+        let p = { x: 100, y: 240, a: 0, hp: 5, cd: 0 };
+        let enemies = Array.from({ length: 5 }, (_, i) => ({ x: 650, y: 70 + i * 85, a: Math.PI, hp: 2, cd: i * 25 }));
+        let bullets = [], won = false;
+
+        function fire(t, col) {
+          if (t.cd > 0) return;
+          t.cd = 22;
+          bullets.push({ x: t.x + Math.cos(t.a) * 24, y: t.y + Math.sin(t.a) * 24, vx: Math.cos(t.a) * 7, vy: Math.sin(t.a) * 7, col });
+          sfx(320, 'square', 0.06);
         }
 
-        requestAnimationFrame(loop);
+        function loop() {
+          ctx.fillStyle = "#070b14"; ctx.fillRect(0, 0, 800, 480);
+          // Center bunker walls
+          ctx.fillStyle = "#1e293b"; ctx.fillRect(370, 110, 60, 100); ctx.fillRect(370, 270, 60, 100);
+
+          if (!won && p.hp > 0) {
+            if (keys["a"] || keys["arrowleft"]) p.a -= 0.06;
+            if (keys["d"] || keys["arrowright"]) p.a += 0.06;
+            if (keys["w"] || keys["arrowup"]) { p.x = Math.max(25, Math.min(775, p.x + Math.cos(p.a) * 3.5)); p.y = Math.max(25, Math.min(455, p.y + Math.sin(p.a) * 3.5)); }
+            if (keys["s"] || keys["arrowdown"]) { p.x = Math.max(25, Math.min(775, p.x - Math.cos(p.a) * 2.5)); p.y = Math.max(25, Math.min(455, p.y - Math.sin(p.a) * 2.5)); }
+          }
+          if (p.cd > 0) p.cd--;
+
+          enemies.forEach(e => {
+            if (e.cd > 0) e.cd--;
+            const ang = Math.atan2(p.y - e.y, p.x - e.x);
+            e.a = ang;
+            e.x += Math.cos(ang) * 1.3; e.y += Math.sin(ang) * 1.3;
+            if (e.cd === 0 && Math.random() < 0.04) { e.cd = 75; fire(e, "#f43f5e"); }
+          });
+
+          bullets.forEach(b => { b.x += b.vx; b.y += b.vy; });
+          bullets = bullets.filter(b => {
+            if (b.x < 0 || b.x > 800 || b.y < 0 || b.y > 480) return false;
+            if (b.x > 370 && b.x < 430 && ((b.y > 110 && b.y < 210) || (b.y > 270 && b.y < 370))) return false;
+            if (b.col === "#00e5ff") {
+              for (let e of enemies) {
+                if (Math.hypot(b.x - e.x, b.y - e.y) < 22) { e.hp--; sfx(140, 'sawtooth', 0.1); return false; }
+              }
+            } else if (Math.hypot(b.x - p.x, b.y - p.y) < 20) {
+              p.hp--; sfx(110, 'sawtooth', 0.15); return false;
+            }
+            return true;
+          });
+          enemies = enemies.filter(e => e.hp > 0);
+
+          // Draw Tanks
+          function drawTank(t, col) {
+            ctx.save(); ctx.translate(t.x, t.y); ctx.rotate(t.a);
+            ctx.fillStyle = col; ctx.fillRect(-16, -14, 32, 28);
+            ctx.fillStyle = "#fff"; ctx.fillRect(0, -3, 24, 6);
+            ctx.restore();
+          }
+          if (p.hp > 0) drawTank(p, "#00e5ff");
+          enemies.forEach(e => drawTank(e, "#f43f5e"));
+          bullets.forEach(b => { ctx.fillStyle = b.col; ctx.beginPath(); ctx.arc(b.x, b.y, 4, 0, 7); ctx.fill(); });
+
+          ctx.fillStyle = "#fff"; ctx.font = "bold 16px sans-serif";
+          ctx.fillText(`ARMOR: ${"❤️".repeat(Math.max(0, p.hp))}   ENEMIES LEFT: ${enemies.length}`, 25, 30);
+          ctx.fillStyle = "#94a3b8"; ctx.font = "14px sans-serif";
+          ctx.fillText("WASD / Arrows Drive & Steer | SPACEBAR Fire Cannon", 230, 462);
+
+          if (enemies.length === 0 && !won) { won = true; onWin(); }
+          if (won) { ctx.fillStyle = "#fbbf24"; ctx.font = "bold 32px sans-serif"; ctx.fillText("🏆 ARENA CLEARED! YOU WIN!", 180, 240); }
+          else if (p.hp <= 0) { ctx.fillStyle = "#f43f5e"; ctx.font = "bold 30px sans-serif"; ctx.fillText("TANK DESTROYED! Click Restart", 180, 240); }
+          rafId = requestAnimationFrame(loop);
+        }
+        loop();
+      },
+
+      // 4. GALACTICA BOSS RUSH
+      space(c, ctx, onWin) {
+        const keys = {};
+        window.onkeydown = e => keys[e.key.toLowerCase()] = true;
+        window.onkeyup = e => keys[e.key.toLowerCase()] = false;
+        let ship = { x: 400, hp: 5, cd: 0 }, lasers = [], eLasers = [], frame = 0, won = false;
+        let aliens = [];
+        for (let r = 0; r < 3; r++) for (let col = 0; col < 8; col++) aliens.push({ x: 140 + col * 72, y: 60 + r * 45, hp: 1 });
+        let boss = { active: false, x: 400, y: 95, vx: 3.5, hp: 45 };
+
+        function loop() {
+          frame++;
+          ctx.fillStyle = "#04070f"; ctx.fillRect(0, 0, 800, 480);
+          if (ship.cd > 0) ship.cd--;
+
+          if (!won && ship.hp > 0) {
+            if (keys["a"] || keys["arrowleft"]) ship.x = Math.max(30, ship.x - 6);
+            if (keys["d"] || keys["arrowright"]) ship.x = Math.min(770, ship.x + 6);
+            if (keys[" "] && ship.cd === 0) {
+              ship.cd = 10; lasers.push({ x: ship.x, y: 420 }); sfx(580, 'square', 0.05);
+            }
+          }
+
+          lasers.forEach(l => l.y -= 9);
+          lasers = lasers.filter(l => l.y > 0);
+
+          if (aliens.length > 0) {
+            const shift = Math.sin(frame * 0.04) * 2;
+            aliens.forEach(a => {
+              a.x += shift;
+              if (Math.random() < 0.004) eLasers.push({ x: a.x, y: a.y + 15 });
+            });
+            lasers = lasers.filter(l => {
+              for (let a of aliens) if (Math.hypot(l.x - a.x, l.y - a.y) < 20) { a.hp = 0; sfx(220); return false; }
+              return true;
+            });
+            aliens = aliens.filter(a => a.hp > 0);
+            if (aliens.length === 0) boss.active = true;
+          } else if (boss.active && boss.hp > 0) {
+            boss.x += boss.vx;
+            if (boss.x < 100 || boss.x > 700) boss.vx *= -1;
+            if (frame % 28 === 0) { eLasers.push({ x: boss.x - 35, y: 130 }, { x: boss.x + 35, y: 130 }); }
+            lasers = lasers.filter(l => {
+              if (Math.abs(l.x - boss.x) < 65 && Math.abs(l.y - boss.y) < 35) { boss.hp--; sfx(180); return false; }
+              return true;
+            });
+            if (boss.hp <= 0 && !won) { won = true; onWin(); }
+          }
+
+          eLasers.forEach(el => el.y += 5);
+          eLasers = eLasers.filter(el => {
+            if (Math.hypot(el.x - ship.x, el.y - 435) < 22 && ship.hp > 0) { ship.hp--; sfx(100, 'sawtooth', 0.15); return false; }
+            return el.y < 480;
+          });
+
+          // Render
+          if (ship.hp > 0) {
+            ctx.fillStyle = "#00e5ff";
+            ctx.beginPath(); ctx.moveTo(ship.x, 415); ctx.lineTo(ship.x - 20, 450); ctx.lineTo(ship.x + 20, 450); ctx.fill();
+          }
+          aliens.forEach(a => { ctx.fillStyle = "#a855f7"; ctx.fillRect(a.x - 16, a.y - 12, 32, 24); });
+          if (boss.active && boss.hp > 0) {
+            ctx.fillStyle = "#f43f5e"; ctx.fillRect(boss.x - 65, boss.y - 30, 130, 60);
+            ctx.fillStyle = "#fbbf24"; ctx.fillRect(250, 20, (boss.hp / 45) * 300, 12);
+          }
+          ctx.fillStyle = "#38bdf8"; lasers.forEach(l => ctx.fillRect(l.x - 2, l.y, 4, 14));
+          ctx.fillStyle = "#fb7185"; eLasers.forEach(el => ctx.fillRect(el.x - 3, el.y, 6, 14));
+
+          ctx.fillStyle = "#fff"; ctx.font = "bold 15px sans-serif";
+          ctx.fillText(`SHIELDS: ${"🛡️".repeat(Math.max(0, ship.hp))}`, 20, 30);
+          if (won) { ctx.fillStyle = "#fbbf24"; ctx.font = "bold 32px sans-serif"; ctx.fillText("🏆 MOTHERSHIP DESTROYED! YOU WIN!", 110, 250); }
+          else if (ship.hp <= 0) { ctx.fillStyle = "#f43f5e"; ctx.font = "bold 30px sans-serif"; ctx.fillText("SHIP LOST! Click Restart", 220, 250); }
+          rafId = requestAnimationFrame(loop);
+        }
+        loop();
+      },
+
+      // 5. ASTEROID MINER 360
+      asteroids(c, ctx, onWin) {
+        const keys = {};
+        window.onkeydown = e => { keys[e.key.toLowerCase()] = true; if (e.key === " ") bullets.push({ x: s.x, y: s.y, vx: Math.cos(s.a) * 8, vy: Math.sin(s.a) * 8, life: 55 }); };
+        window.onkeyup = e => keys[e.key.toLowerCase()] = false;
+        let s = { x: 400, y: 240, vx: 0, vy: 0, a: -1.57, alive: true }, bullets = [], won = false;
+        let rocks = Array.from({ length: 6 }, () => ({ x: Math.random() * 800, y: Math.random() < 0.5 ? 40 : 440, vx: (Math.random() - 0.5) * 3, vy: (Math.random() - 0.5) * 3, r: 34 }));
+
+        function loop() {
+          ctx.fillStyle = "#04070f"; ctx.fillRect(0, 0, 800, 480);
+          if (s.alive && !won) {
+            if (keys["a"] || keys["arrowleft"]) s.a -= 0.07;
+            if (keys["d"] || keys["arrowright"]) s.a += 0.07;
+            if (keys["w"] || keys["arrowup"]) { s.vx += Math.cos(s.a) * 0.22; s.vy += Math.sin(s.a) * 0.22; }
+          }
+          s.x = (s.x + s.vx + 800) % 800; s.y = (s.y + s.vy + 480) % 480;
+          s.vx *= 0.985; s.vy *= 0.985;
+
+          bullets.forEach(b => { b.x = (b.x + b.vx + 800) % 800; b.y = (b.y + b.vy + 480) % 480; b.life--; });
+          bullets = bullets.filter(b => b.life > 0);
+
+          let nextRocks = [];
+          rocks.forEach(r => {
+            r.x = (r.x + r.vx + 800) % 800; r.y = (r.y + r.vy + 480) % 480;
+            let hit = false;
+            bullets = bullets.filter(b => {
+              if (!hit && Math.hypot(b.x - r.x, b.y - r.y) < r.r) { hit = true; return false; }
+              return true;
+            });
+            if (hit) {
+              sfx(160, 'sawtooth', 0.1);
+              if (r.r > 20) {
+                nextRocks.push({ x: r.x, y: r.y, vx: r.vy * 1.4, vy: -r.vx * 1.4, r: 17 }, { x: r.x, y: r.y, vx: -r.vy * 1.4, vy: r.vx * 1.4, r: 17 });
+              }
+            } else {
+              if (s.alive && Math.hypot(s.x - r.x, s.y - r.y) < r.r + 10) { s.alive = false; sfx(90, 'sawtooth', 0.3); }
+              nextRocks.push(r);
+            }
+          });
+          rocks = nextRocks;
+
+          if (s.alive) {
+            ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.a);
+            ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-12, -10); ctx.lineTo(-8, 0); ctx.lineTo(-12, 10); ctx.closePath(); ctx.stroke();
+            ctx.restore();
+          }
+          ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+          rocks.forEach(r => { ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 7); ctx.stroke(); });
+          ctx.fillStyle = "#fbbf24"; bullets.forEach(b => ctx.fillRect(b.x - 2, b.y - 2, 4, 4));
+
+          ctx.fillStyle = "#fff"; ctx.font = "bold 15px sans-serif";
+          ctx.fillText(`ASTEROIDS REMAINING: ${rocks.length}`, 20, 30);
+          if (rocks.length === 0 && !won) { won = true; onWin(); }
+          if (won) { ctx.fillStyle = "#fbbf24"; ctx.font = "bold 32px sans-serif"; ctx.fillText("🏆 SECTOR CLEARED! YOU WIN!", 175, 240); }
+          else if (!s.alive) { ctx.fillStyle = "#f43f5e"; ctx.font = "bold 30px sans-serif"; ctx.fillText("HULL BREACHED! Click Restart", 180, 240); }
+          rafId = requestAnimationFrame(loop);
+        }
+        loop();
+      },
+
+      // 6. NEON DRIFT RACER
+      racer(c, ctx, onWin) {
+        const keys = {};
+        window.onkeydown = e => keys[e.key.toLowerCase()] = true;
+        window.onkeyup = e => keys[e.key.toLowerCase()] = false;
+        let px = 400, dist = 0, hp = 3, traffic = [], won = false;
+
+        function loop() {
+          ctx.fillStyle = "#090d16"; ctx.fillRect(0, 0, 800, 480);
+          ctx.fillStyle = "#111827"; ctx.fillRect(200, 0, 400, 480);
+          ctx.strokeStyle = "#334155"; ctx.setLineDash([20, 20]); ctx.lineDashOffset = -dist;
+          ctx.beginPath(); ctx.moveTo(333, 0); ctx.lineTo(333, 480); ctx.moveTo(466, 0); ctx.lineTo(466, 480); ctx.stroke();
+          ctx.setLineDash([]);
+
+          const spd = (keys["w"] || keys["arrowup"]) ? 11 : 7;
+          if (!won && hp > 0) {
+            dist += spd;
+            if (keys["a"] || keys["arrowleft"]) px = Math.max(225, px - 6.5);
+            if (keys["d"] || keys["arrowright"]) px = Math.min(575, px + 6.5);
+            if (Math.random() < 0.045) traffic.push({ x: 230 + Math.random() * 340, y: -50, col: Math.random() < 0.5 ? "#f43f5e" : "#a855f7" });
+          }
+
+          traffic.forEach(t => t.y += spd * 0.75);
+          traffic = traffic.filter(t => {
+            if (Math.abs(t.x - px) < 34 && Math.abs(t.y - 390) < 54 && hp > 0 && !won) {
+              hp--; sfx(120, 'sawtooth', 0.15); return false;
+            }
+            return t.y < 540;
+          });
+
+          // Player Car
+          ctx.fillStyle = "#00e5ff"; ctx.fillRect(px - 18, 365, 36, 58);
+          traffic.forEach(t => { ctx.fillStyle = t.col; ctx.fillRect(t.x - 18, t.y - 28, 36, 56); });
+
+          const meters = Math.floor(dist / 10);
+          ctx.fillStyle = "#fff"; ctx.font = "bold 16px sans-serif";
+          ctx.fillText(`DISTANCE: ${meters}m / 2000m   SHIELD: ${"⚡".repeat(Math.max(0, hp))}`, 20, 30);
+
+          if (meters >= 2000 && !won) { won = true; onWin(); }
+          if (won) { ctx.fillStyle = "#fbbf24"; ctx.font = "bold 32px sans-serif"; ctx.fillText("🏆 FINISH LINE CROSSED! YOU WIN!", 130, 240); }
+          else if (hp <= 0) { ctx.fillStyle = "#f43f5e"; ctx.font = "bold 30px sans-serif"; ctx.fillText("WRECKED! Click Restart", 220, 240); }
+          rafId = requestAnimationFrame(loop);
+        }
+        loop();
+      },
+
+      // 7. CAVERN JET ESCAPE
+      jet(c, ctx, onWin) {
+        let thrust = false, y = 240, vy = 0, dist = 0, gates = [], dead = false, won = false;
+        window.onkeydown = e => { if (e.key === " " || e.key === "w" || e.key === "ArrowUp") thrust = true; };
+        window.onkeyup = e => { if (e.key === " " || e.key === "w" || e.key === "ArrowUp") thrust = false; };
+        c.onmousedown = () => thrust = true; c.onmouseup = () => thrust = false;
+
+        function loop() {
+          ctx.fillStyle = "#04070f"; ctx.fillRect(0, 0, 800, 480);
+          if (!dead && !won) {
+            dist += 5;
+            vy += thrust ? -0.65 : 0.45;
+            vy = Math.max(-8, Math.min(8, vy));
+            y += vy;
+            if (dist % 260 === 0) gates.push({ x: 820, gapY: 90 + Math.random() * 220 });
+            if (y < 15 || y > 465) { dead = true; sfx(110, 'sawtooth', 0.2); }
+          }
+
+          gates.forEach(g => g.x -= 5);
+          gates = gates.filter(g => g.x > -40);
+          gates.forEach(g => {
+            ctx.fillStyle = "#f43f5e";
+            ctx.fillRect(g.x, 0, 26, g.gapY);
+            ctx.fillRect(g.x, g.gapY + 135, 26, 480);
+            if (!dead && !won && 160 > g.x - 14 && 160 < g.x + 40 && (y - 12 < g.gapY || y + 12 > g.gapY + 135)) {
+              dead = true; sfx(110, 'sawtooth', 0.2);
+            }
+          });
+
+          ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(160, y, 14, 0, 7); ctx.fill();
+          const meters = Math.floor(dist / 5);
+          ctx.fillStyle = "#fff"; ctx.font = "bold 16px sans-serif";
+          ctx.fillText(`ALTITUDE ESCAPE: ${meters}m / 1500m  (Hold SPACE or Click to Fly)`, 20, 30);
+
+          if (meters >= 1500 && !won) { won = true; onWin(); }
+          if (won) { ctx.fillStyle = "#fbbf24"; ctx.font = "bold 32px sans-serif"; ctx.fillText("🏆 ESCAPED THE CAVERN! YOU WIN!", 130, 240); }
+          else if (dead) { ctx.fillStyle = "#f43f5e"; ctx.font = "bold 30px sans-serif"; ctx.fillText("CRASHED! Click Restart", 220, 240); }
+          rafId = requestAnimationFrame(loop);
+        }
+        loop();
+      },
+
+      // 8. CYBER BRICK BREAKER
+      breaker(c, ctx, onWin) {
+        let px = 340, bx = 400, by = 320, vx = 4, vy = -4, bricks = [], won = false, lost = false;
+        const colors = ["#f43f5e", "#f97316", "#eab308", "#10b981", "#00e5ff"];
+        for (let r = 0; r < 5; r++) for (let col = 0; col < 8; col++) bricks.push({ x: 55 + col * 88, y: 55 + r * 30, col: colors[r], alive: true });
+        c.onmousemove = e => { const rect = c.getBoundingClientRect(); px = ((e.clientX - rect.left) / rect.width) * 800 - 60; };
+
+        function loop() {
+          ctx.fillStyle = "#04070f"; ctx.fillRect(0, 0, 800, 480);
+          if (!won && !lost) {
+            bx += vx; by += vy;
+            if (bx < 10 || bx > 790) { vx *= -1; sfx(300); }
+            if (by < 10) { vy *= -1; sfx(300); }
+            if (by > 425 && by < 445 && bx > px && bx < px + 120) { vy = -Math.abs(vy); vx = (bx - (px + 60)) * 0.12; sfx(440); }
+            if (by > 480) lost = true;
+          }
+
+          let left = 0;
+          bricks.forEach(b => {
+            if (!b.alive) return;
+            left++;
+            if (bx > b.x && bx < b.x + 80 && by > b.y && by < b.y + 22) { b.alive = false; vy *= -1; sfx(550, 'triangle', 0.06); }
+            ctx.fillStyle = b.col; ctx.fillRect(b.x, b.y, 80, 22);
+          });
+
+          ctx.fillStyle = "#00e5ff"; ctx.fillRect(px, 435, 120, 14);
+          ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(bx, by, 8, 0, 7); ctx.fill();
+          ctx.font = "bold 15px sans-serif"; ctx.fillText(`BRICKS LEFT: ${left} (Move Mouse to Steer)`, 20, 30);
+
+          if (left === 0 && !won) { won = true; onWin(); }
+          if (won) { ctx.fillStyle = "#fbbf24"; ctx.font = "bold 32px sans-serif"; ctx.fillText("🏆 ALL BRICKS SMASHED! YOU WIN!", 130, 260); }
+          else if (lost) { ctx.fillStyle = "#f43f5e"; ctx.font = "bold 30px sans-serif"; ctx.fillText("BALL DROPPED! Click Restart", 190, 260); }
+          rafId = requestAnimationFrame(loop);
+        }
+        loop();
+      },
+
+      // 9. CYBER SNAKE DX
+      snake(c, ctx, onWin) {
+        let s = [{ x: 10, y: 10 }, { x: 9, y: 10 }], dx = 1, dy = 0, food = { x: 15, y: 8 }, score = 0, tick = 0, dead = false, won = false;
+        window.onkeydown = e => {
+          const k = e.key.toLowerCase();
+          if ((k === "w" || k === "arrowup") && dy === 0) { dx = 0; dy = -1; }
+          if ((k === "s" || k === "arrowdown") && dy === 0) { dx = 0; dy = 1; }
+          if ((k === "a" || k === "arrowleft") && dx === 0) { dx = -1; dy = 0; }
+          if ((k === "d" || k === "arrowright") && dx === 0) { dx = 1; dy = 0; }
+        };
+
+        function loop() {
+          tick++;
+          if (tick % 6 === 0 && !dead && !won) {
+            const head = { x: s[0].x + dx, y: s[0].y + dy };
+            if (head.x < 0 || head.x >= 40 || head.y < 0 || head.y >= 24 || s.some(p => p.x === head.x && p.y === head.y)) {
+              dead = true; sfx(120, 'sawtooth', 0.2);
+            } else {
+              s.unshift(head);
+              if (head.x === food.x && head.y === food.y) {
+                score += 10; sfx(620);
+                food = { x: Math.floor(Math.random() * 40), y: Math.floor(Math.random() * 24) };
+                if (score >= 150 && !won) { won = true; onWin(); }
+              } else s.pop();
+            }
+          }
+          ctx.fillStyle = "#04070f"; ctx.fillRect(0, 0, 800, 480);
+          ctx.fillStyle = "#f43f5e"; ctx.fillRect(food.x * 20 + 2, food.y * 20 + 2, 16, 16);
+          s.forEach((p, i) => { ctx.fillStyle = i === 0 ? "#00e5ff" : "#10b981"; ctx.fillRect(p.x * 20 + 1, p.y * 20 + 1, 18, 18); });
+          ctx.fillStyle = "#fff"; ctx.font = "bold 16px sans-serif"; ctx.fillText(`SCORE: ${score} / 150`, 20, 28);
+          if (won) { ctx.fillStyle = "#fbbf24"; ctx.font = "bold 32px sans-serif"; ctx.fillText("🏆 TARGET REACHED! YOU WIN!", 160, 240); }
+          else if (dead) { ctx.fillStyle = "#f43f5e"; ctx.font = "bold 30px sans-serif"; ctx.fillText("CRASHED! Click Restart", 220, 240); }
+          rafId = requestAnimationFrame(loop);
+        }
+        loop();
+      },
+
+      // 10. CYBER PONG: PRO AI
+      pong(c, ctx, onWin) {
+        let py = 190, ay = 190, bx = 400, by = 240, vx = 5.5, vy = 4, ps = 0, as = 0, won = false;
+        c.onmousemove = e => { const r = c.getBoundingClientRect(); py = ((e.clientY - r.top) / r.height) * 480 - 45; };
+
+        function loop() {
+          ctx.fillStyle = "#04070f"; ctx.fillRect(0, 0, 800, 480);
+          if (!won && as < 7) {
+            bx += vx; by += vy;
+            if (by < 10 || by > 470) vy *= -1;
+            ay += Math.sign(by - (ay + 45)) * 4.4;
+            if (bx < 36 && by > py && by < py + 90) { vx = Math.abs(vx) * 1.04; sfx(480); }
+            if (bx > 764 && by > ay && by < ay + 90) { vx = -Math.abs(vx) * 1.04; sfx(360); }
+            if (bx < 0) { as++; bx = 400; by = 240; vx = 5.5; sfx(140); }
+            if (bx > 800) { ps++; bx = 400; by = 240; vx = -5.5; sfx(640); }
+          }
+          ctx.fillStyle = "#00e5ff"; ctx.fillRect(20, py, 14, 90);
+          ctx.fillStyle = "#f43f5e"; ctx.fillRect(766, ay, 14, 90);
+          ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(bx, by, 8, 0, 7); ctx.fill();
+          ctx.font = "bold 28px monospace"; ctx.fillText(`${ps}   :   ${as}`, 345, 45);
+          if (ps >= 7 && !won) { won = true; onWin(); }
+          if (won) { ctx.fillStyle = "#fbbf24"; ctx.font = "bold 32px sans-serif"; ctx.fillText("🏆 PRO AI DEFEATED! YOU WIN!", 150, 240); }
+          else if (as >= 7) { ctx.fillStyle = "#f43f5e"; ctx.font = "bold 30px sans-serif"; ctx.fillText("AI WINS! Click Restart", 230, 240); }
+          rafId = requestAnimationFrame(loop);
+        }
+        loop();
+      },
+
+      // 11. 512 NEON MATRIX (2048 STYLE)
+      g2048(c, ctx, onWin) {
+        let board = Array.from({ length: 4 }, () => [0, 0, 0, 0]), won = false;
+        function addTile() {
+          const empty = [];
+          for (let r = 0; r < 4; r++) for (let col = 0; col < 4; col++) if (!board[r][col]) empty.push([r, col]);
+          if (empty.length) { const [r, col] = empty[Math.floor(Math.random() * empty.length)]; board[r][col] = Math.random() < 0.9 ? 2 : 4; }
+        }
+        addTile(); addTile();
+
+        function slide(row) {
+          let arr = row.filter(v => v);
+          for (let i = 0; i < arr.length - 1; i++) if (arr[i] === arr[i + 1]) { arr[i] *= 2; arr[i + 1] = 0; if (arr[i] >= 512 && !won) { won = true; onWin(); } }
+          arr = arr.filter(v => v);
+          while (arr.length < 4) arr.push(0);
+          return arr;
+        }
+
+        window.onkeydown = e => {
+          const k = e.key.toLowerCase(), prev = JSON.stringify(board);
+          if (k === "a" || k === "arrowleft") board = board.map(slide);
+          if (k === "d" || k === "arrowright") board = board.map(r => slide([...r].reverse()).reverse());
+          if (k === "w" || k === "arrowup") for (let col = 0; col < 4; col++) { const s = slide([board[0][col], board[1][col], board[2][col], board[3][col]]); for (let r = 0; r < 4; r++) board[r][col] = s[r]; }
+          if (k === "s" || k === "arrowdown") for (let col = 0; col < 4; col++) { const s = slide([board[3][col], board[2][col], board[1][col], board[0][col]]).reverse(); for (let r = 0; r < 4; r++) board[r][col] = s[r]; }
+          if (JSON.stringify(board) !== prev) { addTile(); sfx(420); }
+        };
+
+        function loop() {
+          ctx.fillStyle = "#04070f"; ctx.fillRect(0, 0, 800, 480);
+          ctx.fillStyle = "#111827"; ctx.fillRect(220, 60, 360, 360);
+          for (let r = 0; r < 4; r++) for (let col = 0; col < 4; col++) {
+            const v = board[r][col];
+            ctx.fillStyle = v ? `hsl(${Math.log2(v) * 32}, 75%, 45%)` : "#1e293b";
+            ctx.fillRect(232 + col * 86, 72 + r * 86, 76, 76);
+            if (v) { ctx.fillStyle = "#fff"; ctx.font = "bold 24px sans-serif"; ctx.fillText(v, 255 + col * 86, 118 + r * 86); }
+          }
+          ctx.fillStyle = "#94a3b8"; ctx.font = "15px sans-serif"; ctx.fillText("Use Arrow Keys / WASD to Merge Tiles up to 512!", 230, 35);
+          if (won) { ctx.fillStyle = "#fbbf24"; ctx.font = "bold 28px sans-serif"; ctx.fillText("🏆 512 TILE CREATED! YOU WIN!", 200, 455); }
+          rafId = requestAnimationFrame(loop);
+        }
+        loop();
+      },
+
+      // 12. TACTICAL MINESWEEPER
+      mines(c, ctx, onWin) {
+        const R = 10, C = 14, MINES = 18;
+        let grid = Array.from({ length: R }, () => Array.from({ length: C }, () => ({ m: false, open: false, flag: false, n: 0 })));
+        let placed = 0, dead = false, won = false;
+        while (placed < MINES) {
+          const r = Math.floor(Math.random() * R), col = Math.floor(Math.random() * C);
+          if (!grid[r][col].m) { grid[r][col].m = true; placed++; }
+        }
+        for (let r = 0; r < R; r++) for (let col = 0; col < C; col++) {
+          let cnt = 0;
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (grid[r + dr]?.[col + dc]?.m) cnt++;
+          grid[r][col].n = cnt;
+        }
+
+        function reveal(r, col) {
+          const cell = grid[r]?.[col];
+          if (!cell || cell.open || cell.flag) return;
+          cell.open = true;
+          if (cell.m) { dead = true; sfx(100, 'sawtooth', 0.25); return; }
+          if (cell.n === 0) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) reveal(r + dr, col + dc);
+        }
+
+        c.oncontextmenu = e => e.preventDefault();
+        c.onmousedown = e => {
+          if (dead || won) return;
+          const rect = c.getBoundingClientRect();
+          const col = Math.floor((((e.clientX - rect.left) / rect.width) * 800 - 120) / 40);
+          const r = Math.floor((((e.clientY - rect.top) / rect.height) * 480 - 50) / 40);
+          if (!grid[r]?.[col]) return;
+          if (e.button === 2) grid[r][col].flag = !grid[r][col].flag;
+          else { reveal(r, col); sfx(500); }
+        };
+
+        function loop() {
+          ctx.fillStyle = "#04070f"; ctx.fillRect(0, 0, 800, 480);
+          let safeClosed = 0;
+          for (let r = 0; r < R; r++) for (let col = 0; col < C; col++) {
+            const cell = grid[r][col], x = 120 + col * 40, y = 50 + r * 40;
+            if (!cell.m && !cell.open) safeClosed++;
+            ctx.fillStyle = cell.open ? (cell.m ? "#f43f5e" : "#1e293b") : "#334155";
+            ctx.fillRect(x + 2, y + 2, 36, 36);
+            ctx.fillStyle = "#fff"; ctx.font = "bold 16px sans-serif";
+            if (cell.open && cell.m) ctx.fillText("💣", x + 9, y + 26);
+            else if (cell.open && cell.n > 0) ctx.fillText(cell.n, x + 15, y + 26);
+            else if (!cell.open && cell.flag) ctx.fillText("🚩", x + 9, y + 26);
+          }
+          ctx.fillStyle = "#94a3b8"; ctx.font = "14px sans-serif"; ctx.fillText("Left-Click: Reveal | Right-Click: Flag Mine", 265, 30);
+          if (safeClosed === 0 && !dead && !won) { won = true; onWin(); }
+          if (won) { ctx.fillStyle = "#fbbf24"; ctx.font = "bold 28px sans-serif"; ctx.fillText("🏆 MINEFIELD CLEARED! YOU WIN!", 175, 472); }
+          else if (dead) { ctx.fillStyle = "#f43f5e"; ctx.font = "bold 28px sans-serif"; ctx.fillText("BOOM! Click Restart", 265, 472); }
+          rafId = requestAnimationFrame(loop);
+        }
+        loop();
       }
-      loop();
-    }
+    };
+
+    renderGrid();
   </script>
 </body>
 </html>
