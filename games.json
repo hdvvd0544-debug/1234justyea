@@ -1,18 +1,11 @@
 [
   {
-    "id": "game-2",
-    "title": "Stickman Ragdoll Arena",
-    "category": "Ragdoll & Physics",
-    "icon": "🤸",
-    "color": "linear-gradient(135deg, #f97316, #ef4444)",
-    "url": "https://itch.io/embed/YOUR_GAME_ID_HERE"
-  },
-  {
-    "id": "game-3",
-    "title": "Cyber Drift Racer",
-    "category": "Racing",
-    "icon": "🏎️",
-    "color": "linear-gradient(135deg, #10b981, #059669)",
-    "url": "games/cyber-drift.html"
+    "id": "custom-1",
+    "title": "Your External Game Name",
+    "cat": "Ragdoll & Fighters",
+    "goal": "Beat Final Boss",
+    "icon": "🥊",
+    "bg": "linear-gradient(135deg, #ec4899, #8b5cf6)",
+    "url": "https://itch.io/embed/YOUR_GAME_ID"
   }
 ]
